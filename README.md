@@ -32,7 +32,6 @@ It wraps that pipeline with engineering layers most GenAI projects skip: guardra
 |---|---|
 | ✅ **Implemented** | Built and working in the codebase |
 | ☁️ **Verified on AWS** | Inspected or measured on the deployed infrastructure |
-| 🔭 **Planned** | Future scope, not yet built or verified |
 
 ---
 
@@ -201,7 +200,7 @@ python evaluate.py --ci             # 3. regression check vs. baseline (exit 1 o
 
 **Baseline and tolerance**
 - **Baseline file:** `reports/evaluation/attention_metrics_k3_baseline.json`. It is an approved reference and is **never overwritten automatically**, since replacing it on every run would defeat regression detection.
-- **Tolerance:** the development-stage gate fails when any metric **decreases by more than 0.15** absolute points relative to the baseline. For example, the Faithfulness cutoff is about **0.7979** (0.9479 − 0.15), so a run scoring 0.80 still passes. This is a regression policy, **not** a guaranteed minimum quality level.
+- **Tolerance:** the development-stage gate fails when any metric **decreases by more than 0.05** absolute points relative to the baseline. 
 
 ### 3. ⚡ Redis Caching & Deduplication — ✅ Implemented
 
@@ -294,7 +293,7 @@ Frontend and backend run as **separate EC2 Auto Scaling Groups**, each attached 
 GitHub push
    ↓
 Job 1: eval-gate  → DeepEval evaluation + regression check vs. approved baseline
-                    any metric drops by more than 0.15 → pipeline stops
+                    any metric drops by more than 0.05 → pipeline stops
    ↓
 Job 2: build      → build Docker images, push to Amazon ECR,
                     upload deployment revision to S3
@@ -425,7 +424,7 @@ docker compose up --build
 | Contextual Precision / Recall | 0.9833 / 0.8750 |
 | DeepEval metrics in the gate | 7 |
 | Evaluation set | 10 questions, *Attention Is All You Need* |
-| Regression gate | Fails on a drop of more than 0.15 in any metric |
+| Regression gate | Fails on a drop of more than 0.05 in any metric |
 | Redis aggregate keyspace hit rate (AWS testing) | 64.9% (2,004 hits / 1,084 misses) |
 | LLM fallback chain | GPT-4o-mini → Claude Haiku → Gemini Flash |
 | Circuit breaker | 3 failures → OPEN, 60s → HALF-OPEN probe |
