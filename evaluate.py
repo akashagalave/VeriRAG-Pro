@@ -10,7 +10,7 @@ DEFAULT_GOLDENS = ROOT / "data/evaluation/goldens/attention_goldens.json"
 DEFAULT_BASELINE = ROOT / "reports/evaluation/attention_metrics_k3_baseline.json"
 DEFAULT_CANDIDATE = ROOT / "reports/evaluation/attention_metrics.json"
 DEFAULT_REPORT = ROOT / "reports/evaluation/regression_summary.md"
-DEFAULT_TOLERANCE = 0.15  # maximum allowed drop in any metric score
+DEFAULT_TOLERANCE = 0.05  # maximum allowed drop in any metric score
 EXPECTED_METRICS = {
     "contextual_precision",
     "contextual_recall",
