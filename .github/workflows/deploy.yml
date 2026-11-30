@@ -184,7 +184,7 @@ jobs:
       - name: Run DeepEval regression comparison
         shell: bash
         run: |
-          python evaluate.py --ci --tolerance 0.15
+          python evaluate.py --ci --tolerance 0.05
 
       - name: Upload evaluation artifacts
         if: always()
